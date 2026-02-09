@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "environment": {
+      "value": "prod"
+    },
+    "containerRegistryName": {
+      "value": "myregistry"
+    },
+    "containerImageName": {
+      "value": "az204-api"
+    },
+    "containerImageTag": {
+      "value": "latest"
+    },
+    "appInsightsKey": {
+      "value": "YOUR_INSTRUMENTATION_KEY_HERE"
+    },
+    "containerInstanceName": {
+      "value": "az204-api-aci"
+    },
+    "cpuCores": {
+      "value": 1
+    },
+    "memoryGb": {
+      "value": 1
+    },
+    "port": {
+      "value": 8080
+    }
+  }
+}

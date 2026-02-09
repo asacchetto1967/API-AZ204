@@ -1,20 +1,67 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# ASP.NET Core Web API Project
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+This is a new ASP.NET Core 8.0 Web API project created following Visual Studio conventions.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+## Project Structure
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+- **Program.cs** - Entry point and application configuration
+- **Properties/launchSettings.json** - Launch and debug configurations
+- **appsettings.json** - Configuration file (production)
+- **appsettings.Development.json** - Configuration file (development)
+- **az204.http** - HTTP file for testing API endpoints
+- **az204.csproj** - Project file with dependencies and settings
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+## Features
+
+- Minimal APIs for building HTTP endpoints
+- Swagger/OpenAPI integration for API documentation
+- HTTPS support and redirection
+- .NET 8.0 target framework
+- Nullable reference types enabled
+- Implicit usings enabled
+
+## Running the Project
+
+### Prerequisites
+- .NET 8.0 SDK installed
+
+### Build the Project
+```bash
+dotnet build
+```
+
+### Run the Project
+```bash
+dotnet run
+```
+
+The API will be available at `https://localhost:5001` (HTTPS) or `http://localhost:5000` (HTTP).
+
+### Access Swagger Documentation
+When running in development, visit:
+- https://localhost:5001/swagger
+
+## Sample Endpoint
+
+The project includes a sample `/weatherforecast` GET endpoint that returns weather forecast data.
+
+## Debugging
+
+To debug the project, press F5 in Visual Studio Code or run:
+```bash
+dotnet run
+```
+
+The application is configured to attach a debugger when launched from VS Code.
+
+## Dependencies
+
+- Microsoft.AspNetCore.OpenApi (8.0.23)
+- Swashbuckle.AspNetCore (6.6.2)
+
+## Next Steps
+
+1. Modify the sample endpoint or add new endpoints as needed
+2. Add your business logic and services
+3. Configure authentication/authorization if needed
+4. Update appsettings files with your configuration values

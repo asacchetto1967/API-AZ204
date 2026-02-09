@@ -1,0 +1,37 @@
+# Deploy to Azure Container Registry and Container Instances
+# Usage: 
+#   1. Build and push to ACR: az acr build --registry <registry-name> --image az204-api:latest .
+#   2. Deploy Container Instances: az container create --resource-group <rg> --name az204-api --image <registry>.azurecr.io/az204-api:latest --environment-variables PORT=8080 APPINSIGHTS_INSTRUMENTATIONKEY=<key> --registry-login-server <registry>.azurecr.io --registry-username <username> --registry-password <password>
+
+parameters:
+  registryName: 'myregistry'  # Your ACR name
+  imageName: 'az204-api'
+  imageTag: 'latest'
+  containerName: 'az204-api-aci'
+  resourceGroup: 'myresourcegroup'
+  port: 8080
+
+variables:
+  registryUrl: '$(registryName).azurecr.io'
+  imageFull: '$(registryUrl)/$(imageName):$(imageTag)'
+
+steps:
+  - name: Build image
+    command: docker build -t $(imageFull) .
+    
+  - name: Push to ACR
+    command: |
+      az acr login --name $(registryName)
+      docker push $(imageFull)
+      
+  - name: Deploy to Container Instances
+    command: |
+      az container create \
+        --resource-group $(resourceGroup) \
+        --name $(containerName) \
+        --image $(imageFull) \
+        --cpu 1 \
+        --memory 1 \
+        --port $(port) \
+        --protocol TCP \
+        --environment-variables PORT=$(port) APPINSIGHTS_INSTRUMENTATIONKEY=$(APPINSIGHTS_KEY)
