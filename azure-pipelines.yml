@@ -25,7 +25,7 @@ steps:
 - script: dotnet restore $(solution)
   displayName: 'Restore Solution'
 
-- script: dotnet build $(solution) --configuration $(buildConfiguration)
+- script: dotnet build $(solution) --configuration $(buildConfiguration) --no-build --collect:"XPlat Code Coverage"
   displayName: 'Build Solution'
 
 - script: |
